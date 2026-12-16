@@ -98,7 +98,7 @@ DisableAdminShares                              # EnableAdminShares
 # DisableDefender                               # EnableDefender
 # DisableDefenderCloud                          # EnableDefenderCloud
 # EnableCtrldFolderAccess                       # DisableCtrldFolderAccess
-# EnableCIMemoryIntegrity                       # DisableCIMemoryIntegrity
+# EnableHVCI                                    # DisableHVCI                                   # ViewHVCI                      ## Hypervisor-Protected Code Integrity - Enable Core Isolation Memory Integrity, better for VBS (Virtualization-Based Security)
 # EnableDefenderAppGuard                        # DisableDefenderAppGuard
 DisableScriptHost                               # EnableScriptHost                              # ViewScriptHost                ## Windows Script Host (execution of *.vbs scripts and alike) - BSI SiSyPHuS Win10 https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Cyber-Security/SiSyPHuS/AP11/Hardening_Guideline.pdf
 EnableDotNetStrongCrypto                        # DisableDotNetStrongCrypto

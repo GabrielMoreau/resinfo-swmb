@@ -175,21 +175,54 @@ Function TweakDisableCtrldFolderAccess {
 
 ################################################################
 
+# Hypervisor-Protected Code Integrity
+# Protects the Windows kernel against malicious or unauthorized code by enforcing code integrity in an isolated, hypervisor-protected environment
+#
 # Enable Core Isolation Memory Integrity - Part of Windows Defender System Guard virtualization-based security - Applicable since 1803
 # Warning: This may cause old applications and drivers to crash or even cause BSOD
 # Problems were confirmed with old video drivers (Intel HD Graphics for 2nd gen., Radeon HD 6850), and old antivirus software (Kaspersky Endpoint Security 10.2, 11.2)
-Function TweakEnableCIMemoryIntegrity {
-	Write-Output "Enabling Core Isolation Memory Integrity..."
-	If (!(Test-Path "HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity")) {
-		New-Item -Path "HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" -Force | Out-Null
-	}
-	Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" -Name "Enabled" -Type DWord -Value 1
+
+# Enable
+Function TweakEnableCIMemoryIntegrity { # OBSOLETE
+	Write-Output "Enabling [Warning] obsolete tweak EnableCIMemoryIntegrity, now use EnableHVCI"
+	TweakEnableHVCI
 }
 
-# Disable Core Isolation Memory Integrity - Applicable since 1803
-Function TweakDisableCIMemoryIntegrity {
-	Write-Output "Disabling Core Isolation Memory Integrity..."
-	Remove-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" -Name "Enabled" -ErrorAction SilentlyContinue
+# Disable
+Function TweakDisableCIMemoryIntegrity { # OBSOLETE
+	Write-Output "Disabling  [Warning] obsolete tweak DisableCIMemoryIntegrity, now use DisableHVCI"
+	TweakDisableHVCI
+}
+
+# Enable
+Function TweakEnableHVCI { # RESINFO
+	Write-Output "Enabling HVCI - Hypervisor-Protected Code Integrity..."
+	$RegPath = 'HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity'
+	If (!(Test-Path $RegPath)) {
+		New-Item -Path $RegPath -Force | Out-Null
+	}
+	Set-ItemProperty -Path $RegPath -Name "Enabled" -Type DWord -Value 1
+}
+
+# Disable
+Function TweakDisableHVCI { # RESINFO
+	Write-Output "Disabling HVCI - Hypervisor-Protected Code Integrity..."
+	$RegPath = 'HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity'
+	Remove-ItemProperty -Path $RegPath -Name "Enabled" -ErrorAction SilentlyContinue
+}
+
+# View
+Function TweakViewHVCI { # RESINFO
+	Write-Output "Viewing HVCI - Hypervisor-Protected Code Integrity (not exist: Disable (Default), 1: Enable (Recommended))..."
+	$RegPath = 'HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity'
+	$RegFields = @{
+		'Enabled' = @{
+			OkValues = @(1)
+			Description = "HVCI - Hypervisor-Protected Code Integrity"
+			Remediation = "EnableHVCI"
+		}
+	}
+	SWMB_GetRegistrySettings -Path $RegPath -Rules $RegFields | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
 }
 
 ################################################################
