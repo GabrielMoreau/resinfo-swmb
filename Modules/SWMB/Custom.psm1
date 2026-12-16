@@ -203,13 +203,13 @@ Function TweakViewSessionLockTimeout { # RESINFO
 # Set
 Function TweakSetSecurityParamAccountPolicy { # OBSOLETE
 	Write-Output "Setting [Warning] obsolete tweak SetSecurityParamAccountPolicy, now use EnablePasswordPolicy"
-	EnablePasswordPolicy
+	TweakEnablePasswordPolicy
 }
 
 # Unset
 Function TweakUnsetSecurityParamAccountPolicy { # OBSOLETE
 	Write-Output "Unsetting [Warning] obsolete tweak UnsetSecurityParamAccountPolicy, now use DisablePasswordPolicy"
-	EnablePasswordPolicy
+	TweakEnablePasswordPolicy
 }
 
 ################################################################
