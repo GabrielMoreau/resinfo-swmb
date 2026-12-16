@@ -206,7 +206,7 @@ Function TweakViewVBS { # RESINFO
 		'EnableVirtualizationBasedSecurity' = @{
 			OkValues = @(1)
 			Description = "VBS - Virtualization-Based Security"
-			Remediation = "EnableVBS"
+			Remediation = "EnableVBS and Reboot"
 		}
 		'RequirePlatformSecurityFeatures' = @{
 			OkValues = @(1)
@@ -263,7 +263,7 @@ Function TweakViewHVCI { # RESINFO
 		'Enabled' = @{
 			OkValues = @(1)
 			Description = "HVCI - Hypervisor-Protected Code Integrity"
-			Remediation = "EnableHVCI"
+			Remediation = "EnableHVCI and Reboot"
 		}
 	}
 	SWMB_GetRegistrySettings -Path $RegPath -Rules $RegFields | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
