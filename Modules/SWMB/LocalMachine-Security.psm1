@@ -175,7 +175,51 @@ Function TweakDisableCtrldFolderAccess {
 
 ################################################################
 
-# Hypervisor-Protected Code Integrity
+# VBS (Virtualization-Based Security)
+# RequirePlatformSecurityFeatures : 1 -> Need Secure Boot
+# RequirePlatformSecurityFeatures : 3 -> Need Secure Boot and DMA
+
+# Enable
+Function TweakEnableVBS { # RESINFO
+	Write-Output "Enabling VBS - Virtualization-Based Security..."
+	$RegPath = 'HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard'
+	If (!(Test-Path $RegPath)) {
+		New-Item -Path $RegPath -Force | Out-Null
+	}
+	Set-ItemProperty -Path $RegPath -Name 'EnableVirtualizationBasedSecurity' -Type DWord -Value 1
+	Set-ItemProperty -Path $RegPath -Name 'RequirePlatformSecurityFeatures'   -Type DWord -Value 1
+}
+
+# Disable
+Function TweakDisableVBS { # RESINFO
+	Write-Output "Disabling VBS - Virtualization-Based Security..."
+	$RegPath = 'HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard'
+	Remove-ItemProperty -Path $RegPath -Name "EnableVirtualizationBasedSecurity" -ErrorAction SilentlyContinue
+	Remove-ItemProperty -Path $RegPath -Name "RequirePlatformSecurityFeatures"   -ErrorAction SilentlyContinue
+}
+
+# View
+Function TweakViewVBS { # RESINFO
+	Write-Output "Viewing VBS - Virtualization-Based Security (not exist: Disable (Default), 1: Enable (Recommended))..."
+	$RegPath = 'HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard'
+	$RegFields = @{
+		'EnableVirtualizationBasedSecurity' = @{
+			OkValues = @(1)
+			Description = "VBS - Virtualization-Based Security"
+			Remediation = "EnableVBS"
+		}
+		'RequirePlatformSecurityFeatures' = @{
+			OkValues = @(1)
+			Description = "VBS - Virtualization-Based Security"
+			Remediation = "EnableVBS"
+		}
+	}
+	SWMB_GetRegistrySettings -Path $RegPath -Rules $RegFields | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
+}
+
+################################################################
+
+# HVCI (Hypervisor-Protected Code Integrity)
 # Protects the Windows kernel against malicious or unauthorized code by enforcing code integrity in an isolated, hypervisor-protected environment
 #
 # Enable Core Isolation Memory Integrity - Part of Windows Defender System Guard virtualization-based security - Applicable since 1803
