@@ -239,13 +239,13 @@ Function TweakShowRecommendedSection { # RESINFO
 # Hide
 Function TweakHideRecommandedSection { # OBSOLETE
 	Write-Output "Hiding [Warning] obsolete tweak HideRecommandedSection, now use HideRecommendedSection"
-	EnablePasswordPolicy
+	TweakEnablePasswordPolicy
 }
 
 # Show
 Function TweakShowRecommandedSection { # OBSOLETE
 	Write-Output "Showing [Warning] obsolete tweak ShowRecommandedSection, now use ShowRecommendedSection"
-	EnablePasswordPolicy
+	TweakEnablePasswordPolicy
 }
 
 ################################################################
