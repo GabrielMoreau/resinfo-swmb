@@ -994,6 +994,7 @@ Function TweakViewAutoLogon { # RESINFO
 ################################################################
 
 # Disable or enable program execution on removable media (USB)
+# ACSC ASD Win11 https://www.cyber.gov.au/sites/default/files/2025-09/hardening_microsoft_windows_11_workstations_september_2025.pdf
 # See https://techdirectarchive.com/2019/11/05/how-to-restrict-access-to-usb-drives/
 
 # Disable
