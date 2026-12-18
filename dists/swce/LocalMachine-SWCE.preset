@@ -17,6 +17,8 @@ ViewAutologgerDiagTrack
 ViewUWPAccessLocation
 
 ### Security Tweaks ###
+ViewVBS
+ViewHVCI
 ViewScriptHost
 ViewDEP
 ViewASLR
