@@ -277,11 +277,22 @@ Function TweakViewHVCI { # RESINFO
 	$RegFields = @{
 		'Enabled' = @{
 			OkValues = @(1)
-			Description = "HVCI - Hypervisor-Protected Code Integrity"
-			Remediation = "EnableHVCI and Reboot"
+			Description = 'HVCI - Hypervisor-Protected Code Integrity - Configuration'
+			Remediation = 'EnableHVCI and Reboot'
 		}
 	}
 	SWMB_GetRegistrySettings -Path $RegPath -Rules $RegFields | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
+
+	$Hash = [ordered]@{}
+	$Hash['Status'] = (Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard).SecurityServicesRunning -contains 2
+	$Rules = @{
+		'Status' = @{
+			OkValues = @($True)
+			Description = 'HVCI - Hypervisor-Protected Code Integrity - Running'
+			Remediation = 'EnableHVCI and Reboot'
+		}
+	}
+	SWMB_GetHashSettings -Hash $Hash -Rules $Rules | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
 }
 
 ################################################################
