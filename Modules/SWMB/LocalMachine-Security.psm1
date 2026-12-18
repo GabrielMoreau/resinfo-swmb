@@ -965,22 +965,27 @@ Function TweakDisableAutoLogon { # RESINFO
 Function TweakEnableAutoLogon { # RESINFO
 	Write-Output "Enabling Windows AutoLogon..."
 	If ([string]::IsNullOrEmpty($Global:SWMB_Custom.AutoLogon_UserName)) { Return }
-	Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name 'AutoAdminLogon' -Type DWord -Value 1 -Force
 	Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name "DefaultUserName" -Type String -Value $Global:SWMB_Custom.AutoLogon_UserName -Force
+	Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name 'AutoAdminLogon' -Type DWord -Value 1 -Force
 }
 
 # View
 Function TweakViewAutoLogon { # RESINFO
 	Write-Output "Viewing Windows AutoLogon..."
-	Try {
-		Get-ItemPropertyValue -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name 'DefaultUserName' | Out-Null
-	} Catch {
-		Write-Output ' Windows AutoLogon not configured'
-		Return
+	$RegPath = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'
+	$RegFields = [ordered]@{
+		'DefaultUserName' = @{
+			OkValues = @( If ([string]::IsNullOrEmpty($Global:SWMB_Custom.AutoLogon_UserName)) { $Null } Else { $Global:SWMB_Custom.AutoLogon_UserName } )
+			Description = 'AutoLogon default UserName after Boot'
+			Remediation = 'DisableAutoLogon or EnableAutoLogon and $Global:SWMB_Custom.AutoLogon_UserName variable'
+		}
+		'AutoAdminLogon' = @{
+			OkValues = @( If ([string]::IsNullOrEmpty($Global:SWMB_Custom.AutoLogon_UserName)) { $Null } Else { 1 } )
+			Description = 'AutoLogon status after Boot'
+			Remediation = 'DisableAutoLogon or EnableAutoLogon and $Global:SWMB_Custom.AutoLogon_UserName variable'
+		}
 	}
-	Write-Output ' Windows AutoLogon is enabled'
-	Get-ItemPropertyValue -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name 'DefaultUserName'
-	Get-ItemPropertyValue -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name 'AutoAdminLogon' -ErrorAction SilentlyContinue
+	SWMB_GetRegistrySettings -Path $RegPath -Rules $RegFields | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
 }
 
 ################################################################
