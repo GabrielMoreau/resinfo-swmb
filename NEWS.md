@@ -17,7 +17,9 @@ Here's a quick summary:
 Regarding the SWCE project:
 
 * Added the tweaks
-  `ViewMicrosoftAccount`, `ViewNetBIOS`
+  `ViewMicrosoftAccount`, `ViewNetBIOS`,
+  `ViewVBS`, `ViewHVCI`,
+  `ViewAutoLogon`, `ViewRemovableStorageExe`
   to the checks on LocalMachine.
 * New applications checked against the `$Global:SWMB_Custom.AdminNetAppsToBlock` key (`ViewAdminNetApps` tweak):
 	* `${Env:ProgramFiles}\Audacity 4\Audacity4.exe`
@@ -34,7 +36,8 @@ New presets/rules:
 
 Update the implementation of the tweaks:
 	`ViewAdminNetApps`,
-	`DisableNetBIOS`, `EnableNetBIOS`
+	`DisableNetBIOS`, `EnableNetBIOS`,
+	`ViewAutoLogon`, `ViewRemovableStorageExe`
 
 
 ## Version 3.22 (2026/11/04)

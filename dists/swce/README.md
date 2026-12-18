@@ -129,6 +129,8 @@ Run the `make` command in the current folder and read the `tmp/LocalMachine-SWCE
 | `ViewWAPPush`                    | Device Management Wireless Application Protocol (WAP) Push Message Routing Service - Aegis-Privacy-Shield |
 | `ViewAutologgerDiagTrack`        | Disable ETW Autologger DiagTrack Listener during System Startup (Event Tracing for Windows) - [BSI SiSyPHuS Win10](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Cyber-Security/SiSyPHuS/AP11/Hardening_Guideline.pdf) |
 | `ViewUWPAccessLocation`          | Disable device's location access for Windows UWP apps |
+| `ViewVBS`                        | VBS (Virtualization-Based Security) |
+| `ViewHVCI`                       | Hypervisor-Protected Code Integrity - Enable Core Isolation Memory Integrity, better for VBS (Virtualization-Based Security) |
 | `ViewScriptHost`                 | Windows Script Host (execution of *.vbs scripts and alike) - [BSI SiSyPHuS Win10](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Cyber-Security/SiSyPHuS/AP11/Hardening_Guideline.pdf) |
 | `ViewDEP`                        | Data Execution Prevention (DEP) must be configured for at least OptOut - [W11 STIG V-253283](https://www.stigviewer.com/stigs/microsoft-windows-11-security-technical-implementation-guide/2025-05-15/finding/V-253283) |
 | `ViewASLR`                       | Randomize memory allocations (Bottom-Up ASLR), must be on - Old W10 STIG V-220874 |
@@ -139,6 +141,8 @@ Run the `make` command in the current folder and read the `tmp/LocalMachine-SWCE
 | `ViewNetBIOS`                    | NetBIOS over TCP/IP status on all currently installed network interfaces - [ACSC ASD Win11](https://www.cyber.gov.au/sites/default/files/2025-09/hardening_microsoft_windows_11_workstations_september_2025.pdf) |
 | `ViewPasswordOnResume`           | Prompt for a password on resume (battery or plugged in) - [W11 STIG V-253380](https://www.stigviewer.com/stigs/microsoft-windows-11-security-technical-implementation-guide/2025-05-15/finding/V-253380) - [W11 STIG V-253381](https://www.stigviewer.com/stigs/microsoft-windows-11-security-technical-implementation-guide/2025-05-15/finding/V-253381) |
 | `ViewMicrosoftAccount`           | Users cannot add or log in to a Microsoft accounts |
+| `ViewAutoLogon`                  | Disable or Enable AutoLogon - Enable use the global variable $Global:SWMB_Custom.AutoLogon_UserName |
+| `ViewRemovableStorageExe`        | Disable program execution on removable media (USB) https://techdirectarchive.com/2019/11/05/how-to-restrict-access-to-usb-drives/ |
 | `ViewSessionLockTimeout`         | Lock System after Inactivity Timeout - [W11 STIG V-253444](https://www.stigviewer.com/stigs/microsoft-windows-11-security-technical-implementation-guide/2025-05-15/finding/V-253444) |
 | `ViewSEHOP`                      | Enable Structured Exception Handling Overwrite Protection (SEHOP) - [W11 STIG V-253284](https://www.stigviewer.com/stigs/microsoft-windows-11-security-technical-implementation-guide/2025-05-15/finding/V-253284) |
 | `ViewCredentialGuard`            | Enable Credential Guard service - [W11 STIG V-253370](https://www.stigviewer.com/stigs/microsoft-windows-11-security-technical-implementation-guide/2025-05-15/finding/V-253370) |
