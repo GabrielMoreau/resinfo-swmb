@@ -29,6 +29,8 @@ ViewSMB1Protocol
 ViewNetBIOS
 ViewPasswordOnResume
 ViewMicrosoftAccount
+ViewAutoLogon
+ViewRemovableStorageExe
 ViewSessionLockTimeout
 ViewSEHOP
 ViewCredentialGuard
