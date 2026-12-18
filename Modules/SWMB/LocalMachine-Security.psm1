@@ -964,7 +964,10 @@ Function TweakDisableAutoLogon { # RESINFO
 # Enable
 Function TweakEnableAutoLogon { # RESINFO
 	Write-Output "Enabling Windows AutoLogon..."
-	If ([string]::IsNullOrEmpty($Global:SWMB_Custom.AutoLogon_UserName)) { Return }
+	If ([string]::IsNullOrEmpty($Global:SWMB_Custom.AutoLogon_UserName)) {
+		Write-Output ' Error: Global variable $Global:SWMB_Custom.AutoLogon_UserName is not defined'
+		Return
+	}
 	Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name "DefaultUserName" -Type String -Value $Global:SWMB_Custom.AutoLogon_UserName -Force
 	Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name 'AutoAdminLogon' -Type DWord -Value 1 -Force
 }
