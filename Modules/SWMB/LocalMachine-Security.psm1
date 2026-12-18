@@ -217,13 +217,14 @@ Function TweakViewVBS { # RESINFO
 	}
 	SWMB_GetRegistrySettings -Path $RegPath -Rules $RegFields | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
 
+	$DeviceGuard = Get-CimInstance -ClassName 'Win32_DeviceGuard' -Namespace 'root\Microsoft\Windows\DeviceGuard'
 	$Hash = [ordered]@{}
-	$Hash['Status'] = (Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard).VirtualizationBasedSecurityStatus
+	$Hash['VBSRunning'] = $DeviceGuard.VirtualizationBasedSecurityStatus
 	# 0 { ‘Disabled’ }
 	# 1 { ‘Enabled but not running’ }
 	# 2 { ‘Running’ }
 	$Rules = @{
-		'Status' = @{
+		'VBSRunning' = @{
 			OkValues = @(2)
 			Description = 'VBS - Virtualization-Based Security - Running'
 			Remediation = 'EnableVBS and Reboot'
@@ -283,10 +284,11 @@ Function TweakViewHVCI { # RESINFO
 	}
 	SWMB_GetRegistrySettings -Path $RegPath -Rules $RegFields | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
 
+	$DeviceGuard = Get-CimInstance -ClassName 'Win32_DeviceGuard' -Namespace 'root\Microsoft\Windows\DeviceGuard'
 	$Hash = [ordered]@{}
-	$Hash['Status'] = (Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard).SecurityServicesRunning -contains 2
+	$Hash['HVCIRunning'] = $DeviceGuard.SecurityServicesRunning -contains 2
 	$Rules = @{
-		'Status' = @{
+		'HVCIRunning' = @{
 			OkValues = @($True)
 			Description = 'HVCI - Hypervisor-Protected Code Integrity - Running'
 			Remediation = 'EnableHVCI and Reboot'
@@ -1096,21 +1098,21 @@ Function TweakViewCredentialGuard { # RESINFO
 	$RegFields = @{
 		LsaCfgFlags = @{
 			OkValues = @(1)
-			Description = "Credential Guard uses virtualization-based security (BBS) to protect information"
-			Remediation = "EnableCredentialGuard (W11 STIG V-253370)"
+			Description = "Credential Guard uses Virtualization-Based Security (VBS) to protect information"
+			Remediation = "EnableCredentialGuard and EnableVBS (W11 STIG V-253370)"
 		}
 	}
 	SWMB_GetRegistrySettings -Path $RegPath -Rules $RegFields | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
 
-	$DeviceGuard = Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard
+	$DeviceGuard = Get-CimInstance -ClassName 'Win32_DeviceGuard' -Namespace 'root\Microsoft\Windows\DeviceGuard'
 	$Hash = @{
 		'SecurityServicesRunning' = $DeviceGuard.SecurityServicesRunning
 	}
 	$Rules = [ordered]@{
 		SecurityServicesRunning = @{
 			OkValues = @(1)
-			Description = "Credential Guard uses virtualization-based security (BBS) to protect information"
-			Remediation = "EnableCredentialGuard (W11 STIG V-253370)"
+			Description = 'Credential Guard uses Virtualization-Based Security (VBS) to protect information'
+			Remediation = 'EnableCredentialGuard and EnableVBS (W11 STIG V-253370)'
 		}
 	}
 	SWMB_GetHashSettings -Hash $Hash -Rules $Rules | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
