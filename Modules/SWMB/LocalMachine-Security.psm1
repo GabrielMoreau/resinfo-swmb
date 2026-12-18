@@ -1021,17 +1021,15 @@ Function TweakEnableRemovableStorageExe { # RESINFO
 # View
 Function TweakViewRemovableStorageExe { # RESINFO
 	Write-Output "Viewing Windows RemovableStorage Program Execution..."
-	If (!(Test-Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\RemovableStorageDevices")) {
-		Write-Output ' RemovableStorage Program Execution is possible'
-		Return
+	$RegPath = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\RemovableStorageDevices'
+	$RegFields = [ordered]@{
+		'Deny_Execute' = @{
+			OkValues = @(1)
+			Description = 'Program Execution on removable media'
+			Remediation = 'DisableRemovableStorageExe'
+		}
 	}
-	Try {
-		$DenyExecute = Get-ItemPropertyValue -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\RemovableStorageDevices" -Name "Deny_Execute"
-	} Catch {
-		Write-Output ' RemovableStorage Program Execution is possible'
-		Return
-	}
-	Write-Output " RemovableStorage Program Execution is forbidden - Deny_Execute: $DenyExecute"
+	SWMB_GetRegistrySettings -Path $RegPath -Rules $RegFields | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
 }
 
 ################################################################
