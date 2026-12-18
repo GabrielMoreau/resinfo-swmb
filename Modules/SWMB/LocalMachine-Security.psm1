@@ -205,16 +205,31 @@ Function TweakViewVBS { # RESINFO
 	$RegFields = @{
 		'EnableVirtualizationBasedSecurity' = @{
 			OkValues = @(1)
-			Description = "VBS - Virtualization-Based Security"
-			Remediation = "EnableVBS and Reboot"
+			DisplayName = 'EnableVirtBasedSecurity'
+			Description = 'VBS - Virtualization-Based Security'
+			Remediation = 'EnableVBS and Reboot'
 		}
 		'RequirePlatformSecurityFeatures' = @{
 			OkValues = @(1)
-			Description = "VBS - Virtualization-Based Security"
-			Remediation = "EnableVBS"
+			Description = 'VBS - Virtualization-Based Security - Configuration'
+			Remediation = 'EnableVBS'
 		}
 	}
 	SWMB_GetRegistrySettings -Path $RegPath -Rules $RegFields | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
+
+	$Hash = [ordered]@{}
+	$Hash['Status'] = (Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard).VirtualizationBasedSecurityStatus
+	# 0 { ‘Disabled’ }
+	# 1 { ‘Enabled but not running’ }
+	# 2 { ‘Running’ }
+	$Rules = @{
+		'Status' = @{
+			OkValues = @(2)
+			Description = 'VBS - Virtualization-Based Security - Running'
+			Remediation = 'EnableVBS and Reboot'
+		}
+	}
+	SWMB_GetHashSettings -Hash $Hash -Rules $Rules | SWMB_WriteSettings -Tweak ($MyInvocation.MyCommand.Name -replace '^Tweak', '')
 }
 
 ################################################################
